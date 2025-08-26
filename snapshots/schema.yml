@@ -1,0 +1,4 @@
+﻿version: 2
+snapshots:
+  - name: example_snapshot
+    description: Example snapshot placeholder

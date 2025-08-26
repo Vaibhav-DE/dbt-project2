@@ -1,0 +1,9 @@
+﻿version: 2
+
+models:
+  - name: example_model
+    description: Example model placeholder
+    columns:
+      - name: id
+        tests:
+          - not_null
