@@ -1,0 +1,236 @@
+version: 2
+
+models:
+  - name: fct_sessions
+    description: "Fact table capturing customer sessions and events, including device/browser info, marketing attribution, user behavior, and checkout interactions."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: session_id
+        description: "Unique session identifier"
+        data_type: string
+        constraints:
+          - type: primary_key
+          - type: not_null
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: "Foreign key to dim_customer"
+        data_type: string
+        tests:
+          - relationships:
+              to: ref('dim_customer')
+              field: customer_id
+
+      - name: device_type
+        description: "Type of device used in the session (desktop, mobile, tablet)"
+        data_type: string
+
+      - name: browser
+        description: "Browser used in the session"
+        data_type: string
+
+      - name: ip_address
+        description: "IP address of the session"
+        data_type: string
+
+      - name: session_ts_utc
+        description: "Session start timestamp (UTC)"
+        data_type: timestamp
+        tests:
+          - not_null
+
+      - name: utm_source
+        description: "UTM source of session"
+        data_type: string
+
+      - name: utm_medium
+        description: "UTM medium of session"
+        data_type: string
+
+      - name: utm_campaign
+        description: "UTM campaign of session"
+        data_type: string
+
+      - name: customer_type
+        description: "Customer classification (e.g., new, returning)"
+        data_type: string
+
+      - name: customer_segment
+        description: "Customer segment classification"
+        data_type: string
+
+      - name: pages_viewed
+        description: "Total number of pages viewed in session"
+        data_type: integer
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: "pages_viewed >= 0"
+
+      - name: duration_seconds
+        description: "Total session duration in seconds"
+        data_type: integer
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: "duration_seconds >= 0"
+
+      - name: entry_page
+        description: "First page of the session"
+        data_type: string
+
+      - name: exit_page
+        description: "Last page of the session"
+        data_type: string
+
+      - name: event_ts
+        description: "Event timestamp"
+        data_type: timestamp
+
+      - name: event_type
+        description: "Type of event (page_view, product_view, add_to_cart, checkout, purchase, etc.)"
+        data_type: string
+        tests:
+          - accepted_values:
+              values: ['page_view','product_view','add_to_cart','checkout','purchase','promo','abandonment','other']
+
+      - name: page_url
+        description: "Page URL where the event occurred"
+        data_type: string
+
+      - name: product_id
+        description: "Foreign key to dim_product"
+        data_type: string
+        tests:
+          - relationships:
+              to: ref('dim_product')
+              field: product_id
+
+      - name: variant_id
+        description: "Foreign key to product variant (if applicable)"
+        data_type: string
+
+      - name: referrer
+        description: "Traffic referrer (if available)"
+        data_type: string
+
+      - name: order_id
+        description: "Foreign key to fact_orders if session led to order"
+        data_type: string
+        tests:
+          - relationships:
+              to: ref('fact_orders')
+              field: order_id
+
+      - name: promo_applied
+        description: "Whether a promotion was applied during session"
+        data_type: boolean
+
+      - name: cart_abandonment
+        description: "Whether the cart was abandoned in this session"
+        data_type: boolean
+
+      - name: shipping_method
+        description: "Selected shipping method during checkout"
+        data_type: string
+
+      - name: payment_method
+        description: "Payment method used (credit_card, upi, cod, etc.)"
+        data_type: string
+
+      - name: checkout_step
+        description: "Current checkout step in funnel"
+        data_type: string
+
+      - name: cart_added_from
+        description: "Page/flow where cart was initiated"
+        data_type: string
+
+      - name: cart_value
+        description: "Total value of items in cart"
+        data_type: numeric
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: "cart_value >= 0"
+
+      - name: cart_price
+        description: "Unit price of item added to cart"
+        data_type: numeric
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: "cart_price >= 0"
+
+      - name: cart_size
+        description: "Number of items in cart"
+        data_type: integer
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: "cart_size >= 0"
+
+      - name: quantity
+        description: "Quantity of items for the event"
+        data_type: integer
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: "quantity >= 0"
+
+      - name: variant_switches
+        description: "Number of times product variants were switched"
+        data_type: integer
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: "variant_switches >= 0"
+
+      - name: images_viewed
+        description: "Number of product images viewed"
+        data_type: integer
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: "images_viewed >= 0"
+
+      - name: scrolled_percent
+        description: "Max scroll depth % in the session"
+        data_type: integer
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: "scrolled_percent between 0 and 100"
+
+      - name: time_spent
+        description: "Time spent on page/event (seconds)"
+        data_type: integer
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: "time_spent >= 0"
+
+      - name: step_number
+        description: "Step number in multi-step process (e.g., checkout)"
+        data_type: integer
+
+      - name: step_name
+        description: "Descriptive name of step"
+        data_type: string
+
+      - name: previous_step
+        description: "Previous step name"
+        data_type: string
+
+      - name: next_step
+        description: "Next step name"
+        data_type: string
+
+      - name: time_since_previous
+        description: "Time elapsed since previous step (seconds)"
+        data_type: integer
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: "time_since_previous >= 0"
+
+      - name: event_total
+        description: "Event-level metric for aggregation"
+        data_type: numeric
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: "event_total >= 0"

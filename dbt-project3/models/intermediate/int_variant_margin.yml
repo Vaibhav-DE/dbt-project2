@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: int_variant_margin
+    description: "Aggregated product-level sales performance metrics at the variant level, enriched with product attributes (revenue, cost, margin, and units sold)."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: variant_id
+        description: "Unique identifier for the product variant (FK to dim_product)."
+        data_type: string
+        tests:
+          - relationships:
+              to: ref('dim_product')
+              field: variant_id
+
+      - name: product_id
+        description: "Unique identifier for the product (FK to dim_product)."
+        data_type: string
+        tests:
+          - relationships:
+              to: ref('dim_product')
+              field: product_id
+
+      - name: name
+        description: "Name of the product."
+        data_type: string
+        
+
+      - name: category
+        description: "Category hierarchy of the product."
+        data_type: string
+
+      - name: color
+        description: "Color of the product variant."
+        data_type: string
+
+      - name: size
+        description: "Size of the product variant."
+        data_type: string
+
+      - name: brand
+        description: "Brand of the product."
+        data_type: string
+
+      - name: total_revenue
+        description: "Total sales revenue for the variant (price × qty)."
+        data_type: numeric
+        
+
+      - name: total_cost
+        description: "Total cost for the variant (cost × qty)."
+        data_type: numeric
+        
+
+      - name: total_margin_amount
+        description: "Total margin amount = total revenue - total cost."
+        data_type: numeric
+        
+
+      - name: margin_pct
+        description: "Margin percentage = margin ÷ revenue."
+        data_type: numeric
+        
+
+      - name: orders_count
+        description: "Number of distinct completed orders for this variant."
+        data_type: integer
+        
+
+      - name: units_sold
+        description: "Total units sold for this variant."
+        data_type: integer
+        

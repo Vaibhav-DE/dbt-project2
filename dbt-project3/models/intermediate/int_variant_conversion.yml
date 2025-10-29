@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: int_variant_conversion
+    description: "Product-level funnel conversion metrics from views to purchases, aggregated by variant and enriched with product attributes."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: variant_id
+        description: "Unique identifier for the product variant (FK to dim_product)"
+        data_type: string
+        tests:
+          - relationships:
+              to: ref('dim_product')
+              field: variant_id
+
+      - name: product_id
+        description: "Unique identifier for the product (FK to dim_product)"
+        data_type: string
+        tests:
+          - relationships:
+              to: ref('dim_product')
+              field: product_id
+
+      - name: name
+        description: "Name of the product"
+        data_type: string
+       
+
+      - name: main_category
+        description: "Main category of the product"
+        data_type: string
+
+      - name: color
+        description: "Color of the product variant"
+        data_type: string
+
+      - name: size
+        description: "Size of the product variant"
+        data_type: string
+
+      - name: brand
+        description: "Brand of the product"
+        data_type: string
+
+      - name: viewers
+        description: "Distinct count of customers who viewed the product variant"
+        data_type: integer
+        
+
+      - name: purchasers
+        description: "Distinct count of customers who purchased the product variant"
+        data_type: integer
+        
+
+      - name: conversion_rate
+        description: "Ratio of purchasers to viewers (safe_divide)"
+        data_type: float64

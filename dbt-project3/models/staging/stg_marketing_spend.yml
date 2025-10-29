@@ -1,0 +1,97 @@
+version: 2
+
+models:
+  - name: stg_raw_marketing_spend
+    description: >
+      Staging model for raw_marketing_spend. Cleans identifiers, normalizes campaign attributes,
+      flattens nested audience details, and deduplicates spend records.
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: spend_id
+        description: "Unique identifier for the spend record (may have multiple rows after UNNEST)"
+        data_type: string
+        constraints:
+          - type: not_null
+        tests:
+          - not_null
+
+      - name: channel
+        description: "Marketing channel (e.g., facebook, google, email)"
+        data_type: string
+
+      - name: campaign_name
+        description: "Name of the campaign"
+        data_type: string
+
+      - name: campaign_source
+        description: "Source of the campaign (e.g., google, meta, tiktok)"
+        data_type: string
+
+      - name: campaign_medium
+        description: "Marketing medium (e.g., cpc, display, referral)"
+        data_type: string
+
+      - name: spend_amount
+        description: "Spend amount for the campaign (in account currency)"
+        data_type: numeric
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: "spend_amount >= 0"
+
+      - name: clicks
+        description: "Number of clicks attributed to the campaign"
+        data_type: int64
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: "clicks >= 0"
+
+      - name: impressions
+        description: "Number of impressions attributed to the campaign"
+        data_type: int64
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: "impressions >= 0"
+
+      - name: spend_date
+        description: "Date of the spend record"
+        data_type: date
+        constraints:
+          - type: not_null
+        tests:
+          - not_null
+
+      - name: ad_copy
+        description: "Creative ad copy text"
+        data_type: string
+
+      - name: ad_size
+        description: "Ad size (e.g., 300x250)"
+        data_type: string
+
+      - name: ad_format
+        description: "Ad format (e.g., video, image, carousel)"
+        data_type: string
+
+      - name: ad_type
+        description: "Ad type classification"
+        data_type: string
+
+      - name: target_location
+        description: "Targeted audience location"
+        data_type: string
+
+      - name: target_gender
+        description: "Targeted audience gender"
+        data_type: string
+
+      - name: target_age_range
+        description: "Targeted audience age range"
+        data_type: string
+
+      - name: targeting_keyword
+        description: "Targeting keyword"
+        data_type: string

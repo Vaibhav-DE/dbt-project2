@@ -1,0 +1,97 @@
+version: 2
+
+models:
+  - name: stg_raw_inventory_snapshots
+    description: >
+      Staging model for raw_inventory_snapshots. Cleans identifiers, standardizes data types,
+      and ensures incremental loading by snapshot timestamp.
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: snapshot_id
+        description: "Unique identifier for the inventory snapshot"
+        data_type: string
+        constraints:
+          - type: primary_key
+          - type: not_null
+        tests:
+          - not_null
+          - unique
+
+      - name: product_id
+        description: "Unique identifier for the product"
+        data_type: string
+        constraints:
+          - type: not_null
+        tests:
+          - not_null
+
+      - name: variant_id
+        description: "Unique identifier for the product variant"
+        data_type: string
+
+      - name: warehouse_id
+        description: "Identifier of the warehouse"
+        data_type: string
+
+      - name: quantity_on_hand
+        description: "Total physical inventory units on hand"
+        data_type: int64
+        constraints:
+          - type: not_null
+        tests:
+          - not_null
+
+      - name: quantity_available
+        description: "Units available for sale after reservations"
+        data_type: int64
+
+      - name: quantity_allocated
+        description: "Units reserved or allocated to open orders"
+        data_type: int64
+
+      - name: restock_quantity
+        description: "Quantity of units to restock"
+        data_type: int64
+
+      - name: restock_level
+        description: "Reorder threshold for inventory"
+        data_type: int64
+
+      - name: snapshot_date
+        description: "Snapshot date (original date field)"
+        data_type: date
+        constraints:
+          - type: not_null
+        tests:
+          - not_null
+
+      - name: snapshot_ts
+        description: "Snapshot timestamp (used for partitioning and incremental strategy)"
+        data_type: timestamp
+        constraints:
+          - type: not_null
+        tests:
+          - not_null
+
+      - name: last_sale_date
+        description: "Date of the last recorded sale for the product"
+        data_type: date
+
+      - name: last_restock_date
+        description: "Date of the last inventory restock"
+        data_type: date
+
+      - name: next_delivery_date
+        description: "Expected date for next delivery of the product"
+        data_type: date
+
+      - name: sales_velocity
+        description: "Average sales velocity (units per day)"
+        data_type: float64
+
+      - name: days_of_supply
+        description: "Estimated days of supply based on inventory and velocity"
+        data_type: float64

@@ -1,0 +1,45 @@
+# dbt specific
+target/
+dbt_packages/
+logs/
+.user.yml
+profiles.yml
+
+# Environment files
+.env
+*.env
+.env.*
+
+# Python virtual environment
+venv/
+env/
+.venv/
+.python-version
+__pycache__/
+*.py[cod]
+*$py.class
+
+# VS Code settings (optional - you might want to share some settings)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Operating System
+.DS_Store
+Thumbs.db
+
+# Logs and databases
+*.log
+*.sqlite
+*.db
+
+# Local development
+.idea/
+*.swp
+*.swo
+
+# dbt credentials and local configurations
+profiles.yml
+.user.yml

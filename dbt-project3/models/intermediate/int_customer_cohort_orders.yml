@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: int_customer_cohort_orders
+    description: "Cohort-level acquisition and order revenue model. Maps each customer to their signup cohort month, acquisition channel, and completed order revenue."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: cohort_month
+        description: "Month of customer signup (cohort assignment)"
+        data_type: date
+  
+
+      - name: acquisition_channel
+        description: "Customer acquisition channel, from preferred_channel or fallback to UTM source"
+        data_type: string
+        
+      - name: customer_id
+        description: "Unique identifier for customer (FK to dim_customer)"
+        data_type: string
+        tests:
+          - relationships:
+              to: ref('dim_customer')
+              field: customer_id
+
+      - name: order_id
+        description: "Unique order identifier (FK to fact_orders)"
+        data_type: string
+        tests:
+
+          - relationships:
+              to: ref('fact_orders')
+              field: order_id
+
+      - name: order_revenue
+        description: "Revenue contribution of the order (price x qty)"
+        data_type: float64
+        
+      - name: order_ts
+        description: "Timestamp of when the order was placed"
+        data_type: timestamp

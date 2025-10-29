@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: dim_marketing_campaign
+    description: "Dimension table for marketing spend campaigns with targeting details and surrogate key."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: spend_id
+        description: "Unique identifier from the raw marketing spend source"
+        data_type: bigint
+        constraints:
+          - type: not_null
+
+      - name: marketing_key
+        description: "Surrogate key generated from spend_id, campaign_name, location, gender, age range, and keyword"
+        data_type: string
+        constraints:
+          - type: primary_key
+          - type: not_null
+        tests:
+
+          - relationships:
+              to: ref('fact_marketing_spend')
+              field: marketing_key
+
+      - name: campaign_name
+        description: "Name of the marketing campaign"
+        data_type: string
+        constraints:
+          - type: not_null
+
+
+      - name: campaign_source
+        description: "Source platform of campaign (e.g., Google, Facebook)"
+        data_type: string
+        
+
+      - name: campaign_medium
+        description: "Marketing medium (e.g., cpc, email, referral)"
+        data_type: string
+
+      - name: channel
+        description: "Marketing channel classification"
+        data_type: string
+
+      - name: ad_copy
+        description: "Creative copy of the ad"
+        data_type: string
+
+      - name: ad_size
+        description: "Size of the ad (banner, video length, etc.)"
+        data_type: string
+
+      - name: ad_format
+        description: "Ad format (video, image, carousel, etc.)"
+        data_type: string
+
+      - name: ad_type
+        description: "Type of ad (paid search, display, etc.)"
+        data_type: string
+
+      - name: target_location
+        description: "Targeted geographic location"
+        data_type: string
+
+      - name: target_gender
+        description: "Targeted gender"
+        data_type: string
+
+      - name: target_age_range
+        description: "Targeted age range"
+        data_type: string
+
+      - name: targeting_keyword
+        description: "Keyword used for campaign targeting"
+        data_type: string

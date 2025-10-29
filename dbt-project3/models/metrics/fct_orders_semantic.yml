@@ -1,0 +1,125 @@
+version: 2
+
+semantic_models:
+  - name: fct_orders
+    description: "Semantic model for order facts including revenue and margin."
+    model: ref('fct_orders')
+
+    defaults:
+      agg_time_dimension: order_ts_utc
+
+    entities:
+      - name: order
+        type: primary
+        expr: order_id
+      - name: customer
+        type: foreign
+        expr: customer_id
+      - name: product
+        type: foreign
+        expr: product_id
+      - name: variant
+        type: foreign
+        expr: variant_id
+
+    dimensions:
+      - name: order_ts_utc
+        type: time
+        type_params:
+          time_granularity: day
+        expr: order_ts_utc
+      - name: source_channel
+        type: categorical
+        expr: source_channel
+      - name: utm_source
+        type: categorical
+        expr: utm_source
+      - name: utm_medium
+        type: categorical
+        expr: utm_medium
+      - name: utm_campaign
+        type: categorical
+        expr: utm_campaign
+      - name: color
+        type: categorical
+        expr: color
+      - name: size
+        type: categorical
+        expr: size
+      - name: payment_method
+        type: categorical
+        expr: payment_method
+      - name: status
+        type: categorical
+        expr: status
+
+    measures:
+      - name: orders
+        agg: count_distinct
+        expr: order_id
+      - name: units
+        agg: sum
+        expr: qty
+      - name: gross_revenue
+        agg: sum
+        expr: price * qty
+      - name: discount_amount
+        agg: sum
+        expr: discount
+      - name: tax_amount
+        agg: sum
+        expr: tax
+      - name: shipping_cost_amount
+        agg: sum
+        expr: shipping_cost
+      - name: cost_amount
+        agg: sum
+        expr: cost * qty
+      - name: margin_amount
+        agg: sum
+        expr: margin
+
+metrics:
+  - name: orders
+    label: "Orders"
+    type: simple
+    type_params:
+      measure: orders
+
+  - name: units
+    label: "Units"
+    type: simple
+    type_params:
+      measure: units
+
+  - name: revenue
+    label: "Revenue"
+    description: "Total item revenue = sum(price * qty)."
+    type: simple
+    type_params:
+      measure: gross_revenue
+
+  - name: aov
+    label: "AOV"
+    description: "Average order value = revenue ÷ orders."
+    type: ratio
+    type_params:
+      numerator: revenue
+      denominator: orders
+
+  - name: margin
+    label: "Margin"
+    description: "Total margin amount."
+    type: simple
+    type_params:
+      measure: margin_amount
+
+  - name: margin_rate
+    label: "Margin Rate"
+    description: "Margin rate = margin ÷ revenue."
+    type: ratio
+    type_params:
+      numerator: margin
+      denominator: revenue
+
+

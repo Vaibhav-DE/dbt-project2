@@ -1,0 +1,158 @@
+version: 2
+
+models:
+  - name: stg_raw_orders
+    description: >
+      Staging model for raw_orders. 
+      Flattens nested order items, standardizes strings, casts numeric fields, 
+      deduplicates on `order_id`, and applies incremental loading.
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: order_id
+        description: "Unique identifier for the order"
+        data_type: string
+        constraints:
+          - type: primary_key
+          - type: not_null
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        description: "Unique identifier for the customer; guest users prefixed with 'guest_'"
+        data_type: string
+        constraints:
+          - type: not_null
+        tests:
+          - not_null
+
+      - name: order_ts_utc
+        description: "Order timestamp converted to UTC (from America/New_York)"
+        data_type: timestamp
+        constraints:
+          - type: not_null
+        tests:
+          - not_null
+
+      - name: product_id
+        description: "Unique identifier for the purchased product"
+        data_type: string
+        constraints:
+          - type: not_null
+        tests:
+          - not_null
+
+      - name: variant_id
+        description: "Unique identifier for the product variant (e.g., size, color)"
+        data_type: string
+
+      - name: qty
+        description: "Quantity of the product in the order line"
+        data_type: int64
+        constraints:
+          - type: not_null
+        tests:
+          - not_null
+
+      - name: price
+        description: "Unit price of the product"
+        data_type: float64
+
+      - name: discount
+        description: "Discount applied to the product"
+        data_type: float64
+
+      - name: color
+        description: "Product color (from attributes)"
+        data_type: string
+
+      - name: size
+        description: "Product size (from attributes)"
+        data_type: string
+
+      - name: personalization
+        description: "Custom personalization text/details for the item"
+        data_type: string
+
+      - name: margin
+        description: "Margin for the product"
+        data_type: float64
+
+      - name: cost
+        description: "Cost of the product"
+        data_type: float64
+
+      - name: tax
+        description: "Tax applied to the product"
+        data_type: float64
+
+      - name: payment_method
+        description: "Payment method used (credit card, PayPal, etc.)"
+        data_type: string
+        constraints:
+          - type: not_null
+        tests:
+          - not_null
+
+      - name: payment_status
+        description: "Status of the payment (e.g., completed, pending)"
+        data_type: string
+
+      - name: payment_txn_id
+        description: "Transaction identifier for the payment"
+        data_type: string
+
+      - name: shipping_street
+        description: "Street address of the shipping destination"
+        data_type: string
+
+      - name: shipping_city
+        description: "City of the shipping destination"
+        data_type: string
+
+      - name: shipping_state
+        description: "State of the shipping destination"
+        data_type: string
+
+      - name: shipping_zip
+        description: "Postal code of the shipping destination"
+        data_type: int64
+
+      - name: shipping_country
+        description: "Country of the shipping destination"
+        data_type: string
+
+      - name: source_channel
+        description: "Acquisition source channel for the order (e.g., website, mobile app)"
+        data_type: string
+
+      - name: utm_source
+        description: "UTM source parameter from marketing attribution"
+        data_type: string
+
+      - name: utm_campaign
+        description: "UTM campaign parameter from marketing attribution"
+        data_type: string
+
+      - name: utm_medium
+        description: "UTM medium parameter from marketing attribution"
+        data_type: string
+
+      - name: shipping_cost
+        description: "Cost of shipping for the order"
+        data_type: float64
+
+      - name: status
+        description: "Order status (default = 'completed')"
+        data_type: string
+
+      - name: ingestion_ts
+        description: "Ingestion timestamp when the record was loaded"
+        data_type: timestamp
+        constraints:
+          - type: not_null
+        tests:
+          - not_null

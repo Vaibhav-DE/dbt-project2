@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: fct_session_funnel
+    description: "Aggregated funnel performance table showing progression of sessions through funnel stages (page_view → product_view → add_to_cart → checkout → purchase) across customer/device/marketing segments."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: funnel_sk
+        description: "Surrogate key for funnel aggregation (customer_type × device_type × browser × customer_segment × UTM source/medium × referrer)."
+        data_type: string
+        constraints:
+          - type: primary_key
+          - type: not_null
+
+
+      - name: customer_type
+        description: "Type of customer (new, returning, etc.)."
+        data_type: string
+
+      - name: device_type
+        description: "Device type used (mobile, desktop, tablet)."
+        data_type: string
+       
+
+      - name: browser
+        description: "Browser used for the session."
+        data_type: string
+
+      - name: customer_segment
+        description: "Customer segment classification."
+        data_type: string
+       
+
+      - name: utm_source
+        description: "Marketing UTM source for the session."
+        data_type: string
+
+      - name: utm_medium
+        description: "Marketing UTM medium for the session."
+        data_type: string
+
+      - name: referrer
+        description: "Traffic referrer (if available)."
+        data_type: string
+
+      - name: session_date
+        description: "Session date derived from first event timestamp in the session."
+        data_type: date
+        constraints:
+          - type: not_null
+
+      - name: page_viewers
+        description: "Distinct sessions that had at least one page view."
+        data_type: integer
+        
+
+      - name: product_viewers
+        description: "Distinct sessions that viewed a product."
+        data_type: integer
+        
+
+      - name: add_to_cart_users
+        description: "Distinct sessions that added items to cart."
+        data_type: integer
+        
+
+      - name: checkout_starters
+        description: "Distinct sessions that started checkout."
+        data_type: integer
+        
+
+      - name: purchasers
+        description: "Distinct sessions that completed a purchase."
+        data_type: integer
+        

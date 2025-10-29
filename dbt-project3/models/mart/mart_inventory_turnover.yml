@@ -1,0 +1,114 @@
+version: 2
+
+models:
+  - name: mart_inventory_turnover
+    description: "Mart table summarizing inventory turnover with product variant attributes, pricing, category, inventory levels, and sales performance."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      # Identifiers
+      - name: product_id
+        description: "Unique identifier for the product."
+        data_type: string
+
+      - name: variant_id
+        description: "Unique identifier for the product variant."
+        data_type: string
+
+      - name: sku
+        description: "Stock Keeping Unit identifier for the variant."
+        data_type: string
+
+      # Category info
+      - name: main_category
+        description: "Top-level product category."
+        data_type: string
+
+      - name: sub_category
+        description: "Mid-level product category."
+        data_type: string
+
+      - name: sub_sub_category
+        description: "Lowest-level product category."
+        data_type: string
+
+      # Variant attributes
+      - name: color
+        description: "Color of the variant."
+        data_type: string
+
+      - name: size
+        description: "Size of the variant."
+        data_type: string
+
+      - name: brand
+        description: "Brand of the product."
+        data_type: string
+
+      - name: material
+        description: "Material used for the product variant."
+        data_type: string
+
+      - name: season
+        description: "Season for which the product is designed."
+        data_type: string
+
+      - name: style_pattern
+        description: "Pattern style of the product."
+        data_type: string
+
+      - name: style_fit
+        description: "Fit style of the product."
+        data_type: string
+
+      # Pricing info
+      - name: variant_retail_price
+        description: "Retail price of the variant."
+        data_type: numeric
+
+      - name: variant_cost_price
+        description: "Cost price of the variant."
+        data_type: numeric
+
+      - name: product_retail_price
+        description: "Retail price of the product (default variant)."
+        data_type: numeric
+
+      - name: product_cost_price
+        description: "Cost price of the product (default variant)."
+        data_type: numeric
+
+      # Inventory info
+      - name: initial_stock
+        description: "Initial stock available for the variant."
+        data_type: integer
+
+      - name: restock_threshold
+        description: "Threshold at which restocking is triggered."
+        data_type: integer
+
+      - name: avg_inventory
+        description: "Average inventory available over time for the variant."
+        data_type: numeric
+
+      - name: avg_inventory_units
+        description: "Average quantity_on_hand over time for the variant (units)."
+        data_type: numeric
+
+      - name: avg_inventory_value
+        description: "Average inventory value = avg units * unit cost (variant or product)."
+        data_type: numeric
+
+      - name: total_units_sold
+        description: "Total units sold across all time for the variant."
+        data_type: integer
+
+      - name: cogs_value
+        description: "Cost of goods sold computed as sum(qty * cost)."
+        data_type: numeric
+
+      - name: inventory_turnover
+        description: "Inventory turnover = COGS / Average inventory value."
+        data_type: numeric

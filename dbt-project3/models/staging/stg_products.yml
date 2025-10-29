@@ -1,0 +1,155 @@
+version: 2
+
+models:
+  - name: stg_raw_products_flat
+    description: >
+      Staging model for raw_products. Flattens nested product and variant attributes,
+      normalizes categories and attributes, and prepares product/variant data for downstream fact/dim models.
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      # -----------------------
+      # Product-level fields
+      # -----------------------
+      - name: product_id
+        description: "Unique identifier for the product"
+        data_type: string
+        constraints:
+          - type: not_null
+        tests:
+          - not_null
+          - unique:
+              config:
+                combination_of_columns: [product_id, variant_id]
+
+      - name: name
+        description: "Product name"
+        data_type: string
+
+      - name: description
+        description: "Product description"
+        data_type: string
+
+      - name: is_active
+        description: "Boolean flag indicating if the product is active"
+        data_type: boolean
+
+      - name: product_retail_price
+        description: "Retail price of the product"
+        data_type: numeric
+
+      - name: product_cost_price
+        description: "Cost price of the product"
+        data_type: numeric
+
+      - name: updated_at
+        description: "Last updated timestamp of the product"
+        data_type: timestamp
+        constraints:
+          - type: not_null
+        tests:
+          - not_null
+
+      - name: created_at
+        description: "Creation timestamp of the product"
+        data_type: timestamp
+
+      - name: category_hierarchy
+        description: "Nested category hierarchy for the product"
+        data_type: string
+
+      # -----------------------
+      # Attributes
+      # -----------------------
+      - name: brand
+        description: "Product brand"
+        data_type: string
+
+      - name: material
+        description: "Product material"
+        data_type: string
+
+      - name: season
+        description: "Seasonality of the product"
+        data_type: string
+
+      - name: eco_friendly
+        description: "Boolean flag if product is eco-friendly"
+        data_type: boolean
+
+      - name: certifications
+        description: "Certifications related to sustainability"
+        data_type: string
+
+      - name: style_pattern
+        description: "Style pattern of the product"
+        data_type: string
+
+      - name: style_fit
+        description: "Style fit attribute of the product"
+        data_type: string
+
+      - name: style_occasions
+        description: "Style occasions (e.g., casual, formal, sportswear)"
+        data_type: string
+
+      # -----------------------
+      # Variant-level fields
+      # -----------------------
+      - name: variant_id
+        description: "Unique identifier for the product variant"
+        data_type: string
+        constraints:
+          - type: not_null
+        tests:
+          - not_null
+
+      - name: sku
+        description: "Stock Keeping Unit (SKU) for the variant"
+        data_type: string
+
+      - name: color
+        description: "Variant color"
+        data_type: string
+
+      - name: size
+        description: "Variant size"
+        data_type: string
+
+      - name: variant_retail_price
+        description: "Retail price of the variant"
+        data_type: numeric
+
+      - name: variant_cost_price
+        description: "Cost price of the variant"
+        data_type: numeric
+
+      - name: images
+        description: "Array or string of image URLs for the variant"
+        data_type: string
+
+      - name: weight
+        description: "Weight of the variant"
+        data_type: numeric
+
+      - name: width
+        description: "Width dimension of the variant"
+        data_type: numeric
+
+      - name: height
+        description: "Height dimension of the variant"
+        data_type: numeric
+
+      - name: length
+        description: "Length dimension of the variant"
+        data_type: numeric
+
+      - name: initial_stock
+        description: "Initial stock quantity for the variant"
+        data_type: int64
+
+      - name: restock_threshold
+        description: "Restock threshold for the variant"
+        data_type: int64

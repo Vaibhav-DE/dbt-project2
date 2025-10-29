@@ -1,0 +1,52 @@
+-- fact_sessions.sql
+-- Fact table for sessions/events
+{{config(
+    materialized='incremental',
+    unique_key='session_id',
+    on_schema_change='append_new_columns'
+)}}
+
+SELECT
+    session_id,
+    customer_id,
+    device_type,
+    browser,
+    ip_address,
+    session_ts_utc,
+    utm_source,
+    utm_medium,
+    utm_campaign,
+    customer_type,
+    customer_segment,
+    pages_viewed,
+    duration_seconds,
+    entry_page,
+    exit_page,
+    event_ts,
+    event_type,
+    page_url,
+    product_id,
+    variant_id,
+    referrer,
+    order_id,
+    promo_applied,
+    cart_abandonment,
+    shipping_method,
+    payment_method,
+    checkout_step,
+    cart_added_from,
+    cart_value,
+    cart_price,
+    cart_size,
+    quantity,
+    variant_switches,
+    images_viewed,
+    scrolled_percent,
+    time_spent,
+    step_number,
+    step_name,
+    previous_step,
+    next_step,
+    time_since_previous,
+    event_total
+FROM {{ ref('stg_sessions') }}

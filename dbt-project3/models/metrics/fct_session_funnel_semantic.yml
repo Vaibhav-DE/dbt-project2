@@ -1,0 +1,133 @@
+version: 2
+
+semantic_models:
+  - name: fct_session_funnel
+    description: "Semantic model for funnel users and conversion rates."
+    model: ref('fct_session_funnel')
+    defaults:
+      agg_time_dimension: session_date
+
+    entities:
+      - name: funnel
+        type: primary
+        expr: funnel_sk
+
+    dimensions:
+      - name: session_date
+        type: time
+        type_params:
+          time_granularity: day
+        expr: session_date
+      - name: customer_type
+        type: categorical
+        expr: customer_type
+      - name: device_type
+        type: categorical
+        expr: device_type
+      - name: browser
+        type: categorical
+        expr: browser
+      - name: customer_segment
+        type: categorical
+        expr: customer_segment
+      - name: utm_source
+        type: categorical
+        expr: utm_source
+      - name: utm_medium
+        type: categorical
+        expr: utm_medium
+      - name: referrer
+        type: categorical
+        expr: referrer
+
+    measures:
+      - name: page_viewers
+        agg: sum
+        expr: page_viewers
+      - name: product_viewers
+        agg: sum
+        expr: product_viewers
+      - name: add_to_cart_users
+        agg: sum
+        expr: add_to_cart_users
+      - name: checkout_starters
+        agg: sum
+        expr: checkout_starters
+      - name: purchasers
+        agg: sum
+        expr: purchasers
+
+metrics:
+  # Simple metrics for each measure
+  - name: page_viewers
+    label: "Page Viewers"
+    type: simple
+    type_params:
+      measure: page_viewers
+
+  - name: product_viewers
+    label: "Product Viewers"
+    type: simple
+    type_params:
+      measure: product_viewers
+
+  - name: add_to_cart_users
+    label: "Add to Cart Users"
+    type: simple
+    type_params:
+      measure: add_to_cart_users
+
+  - name: checkout_starters
+    label: "Checkout Starters"
+    type: simple
+    type_params:
+      measure: checkout_starters
+
+  - name: purchasers
+    label: "Purchasers"
+    type: simple
+    type_params:
+      measure: purchasers
+
+  # Ratio metrics
+  - name: view_to_product_view_rate
+    label: "View to Product View Rate"
+    description: "Product viewers ÷ page viewers."
+    type: ratio
+    type_params:
+      numerator: product_viewers
+      denominator: page_viewers
+
+  - name: product_view_to_add_to_cart_rate
+    label: "Product View to Add To Cart Rate"
+    description: "Add-to-cart users ÷ product viewers."
+    type: ratio
+    type_params:
+      numerator: add_to_cart_users
+      denominator: product_viewers
+
+  - name: add_to_cart_to_checkout_rate
+    label: "Add To Cart to Checkout Rate"
+    description: "Checkout starters ÷ add-to-cart users."
+    type: ratio
+    type_params:
+      numerator: checkout_starters
+      denominator: add_to_cart_users
+
+  - name: checkout_to_purchase_rate
+    label: "Checkout to Purchase Rate"
+    description: "Purchasers ÷ checkout starters."
+    type: ratio
+    type_params:
+      numerator: purchasers
+      denominator: checkout_starters
+
+  - name: session_to_purchase_rate
+    label: "Session to Purchase Rate"
+    description: "Purchasers ÷ page viewers."
+    type: ratio
+    type_params:
+      numerator: purchasers
+      denominator: page_viewers
+
+

@@ -1,0 +1,182 @@
+version: 2
+
+models:
+  - name: stg_raw_sessions
+    description: >
+      Staging model that flattens raw session logs and their nested events.
+      Each row represents a unique event within a customer session, enriched with
+      session-level attributes (device, UTM, customer type, etc.) and event-level
+      properties (cart, checkout, funnel, etc.).
+
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      # Session identifiers
+      - name: session_id
+        description: Unique identifier for the session
+        data_type: string
+        constraints:
+          - type: not_null
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        description: Unique identifier for the customer (nullable for anonymous sessions)
+        data_type: string
+        tests:
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+              severity: warn
+
+      # Device + session attributes
+      - name: device_type
+        description: Device used for the session (mobile, desktop, etc.)
+        data_type: string
+
+      - name: browser
+        description: Browser used for the session
+        data_type: string
+
+      - name: ip_address
+        description: IP address of the customer during session
+        data_type: string
+
+      - name: session_ts_utc
+        description: Session start timestamp (UTC)
+        data_type: timestamp
+        constraints:
+          - type: not_null
+        tests:
+          - not_null
+
+      # UTM tracking
+      - name: utm_source
+        description: UTM source tag for marketing attribution
+        data_type: string
+      - name: utm_medium
+        description: UTM medium tag
+        data_type: string
+      - name: utm_campaign
+        description: UTM campaign tag
+        data_type: string
+
+      # Session attributes
+      - name: customer_type
+        description: Indicates if the customer is new or returning
+        data_type: string
+      - name: customer_segment
+        description: Segment classification of the customer (e.g., high-value, discount-seeker)
+        data_type: string
+      - name: pages_viewed
+        description: Number of pages viewed during the session
+        data_type: int64
+      - name: duration_seconds
+        description: Total session duration in seconds
+        data_type: int64
+      - name: entry_page
+        description: First page of the session
+        data_type: string
+      - name: exit_page
+        description: Last page of the session
+        data_type: string
+
+      # Event-level
+      - name: event_ts
+        description: Timestamp of the event
+        data_type: timestamp
+        constraints:
+          - type: not_null
+        tests:
+          - not_null
+      - name: event_type
+        description: Type of event (page_view, add_to_cart, checkout, etc.)
+        data_type: string
+      - name: page_url
+        description: URL where the event occurred
+        data_type: string
+      - name: product_id
+        description: Product involved in the event (if applicable)
+        data_type: string
+      - name: variant_id
+        description: Variant involved in the event (if applicable)
+        data_type: string
+      - name: referrer
+        description: Referrer URL for the event
+        data_type: string
+      - name: order_id
+        description: Order identifier if event is part of checkout or purchase
+        data_type: string
+
+      # Checkout details
+      - name: promo_applied
+        description: Whether a promo was applied during checkout
+        data_type: boolean
+      - name: cart_abandonment
+        description: Indicates if the cart was abandoned during checkout
+        data_type: boolean
+      - name: shipping_method
+        description: Shipping method chosen at checkout
+        data_type: string
+      - name: payment_method
+        description: Payment method chosen at checkout
+        data_type: string
+      - name: checkout_step
+        description: Step number of the checkout flow
+        data_type: int64
+
+      # Cart details
+      - name: cart_added_from
+        description: Source from where the product was added to cart (product page, recommendation, etc.)
+        data_type: string
+      - name: cart_value
+        description: Value of the cart at the event
+        data_type: float64
+      - name: cart_price
+        description: Price of the item added to the cart
+        data_type: float64
+      - name: cart_size
+        description: Number of items in the cart at the event
+        data_type: int64
+      - name: quantity
+        description: Quantity of items added in this event
+        data_type: int64
+
+      # View details
+      - name: variant_switches
+        description: Number of times customer switched variants during product view
+        data_type: int64
+      - name: images_viewed
+        description: Number of product images viewed
+        data_type: int64
+      - name: scrolled_percent
+        description: Percent of page scrolled
+        data_type: float64
+      - name: time_spent
+        description: Time spent on the product page (seconds)
+        data_type: int64
+
+      # Funnel details
+      - name: step_number
+        description: Funnel step number
+        data_type: int64
+      - name: step_name
+        description: Name of the funnel step
+        data_type: string
+      - name: previous_step
+        description: Previous funnel step name
+        data_type: string
+      - name: next_step
+        description: Next funnel step name
+        data_type: string
+      - name: time_since_previous
+        description: Time elapsed since previous funnel step (seconds)
+        data_type: int64
+
+      # Event metrics
+      - name: event_total
+        description: Total value associated with the event (e.g., revenue contribution)
+        data_type: float64

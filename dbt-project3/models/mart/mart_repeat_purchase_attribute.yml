@@ -1,0 +1,105 @@
+version: 2
+
+models:
+  - name: mart_variant_repeat_purchase
+    description: "Mart table showing repeat purchase behavior at the variant level with product attributes and repeat purchase rate."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      # Identifiers
+      - name: product_id
+        description: "Unique identifier for the product."
+        data_type: string
+        constraints:
+          - type: not_null
+          - type: foreign_key
+            expression: "dim_product(product_id)"
+
+      - name: variant_id
+        description: "Unique identifier for the product variant."
+        data_type: string
+        constraints:
+          - type: primary_key
+          - type: not_null
+          - type: foreign_key
+            expression: "dim_product(variant_id)"
+
+      - name: name
+        description: "Product or variant display name."
+        data_type: string
+
+      - name: sku
+        description: "Stock Keeping Unit identifier for the variant."
+        data_type: string
+        constraints:
+          - type: unique
+
+      # Category info
+      - name: category
+        description: "Main product category."
+        data_type: string
+
+      - name: sub_category
+        description: "Sub-category of the product."
+        data_type: string
+
+      - name: sub_sub_category
+        description: "Sub-sub-category of the product."
+        data_type: string
+
+      # Variant attributes
+      - name: color
+        description: "Color of the variant."
+        data_type: string
+
+      - name: size
+        description: "Size of the variant."
+        data_type: string
+
+      - name: material
+        description: "Material used for the variant."
+        data_type: string
+
+      - name: brand
+        description: "Brand of the product."
+        data_type: string
+
+      - name: season
+        description: "Season for which the product is designed."
+        data_type: string
+
+      - name: style_fit
+        description: "Fit style of the product."
+        data_type: string
+
+      - name: style_pattern
+        description: "Pattern style of the product."
+        data_type: string
+
+      - name: eco_friendly
+        description: "Indicates if the product is environmentally friendly."
+        data_type: boolean
+
+      # Metrics
+      - name: repeat_customers
+        description: "Number of customers who purchased this variant more than once."
+        data_type: integer
+        constraints:
+          - type: check
+            expression: "repeat_customers >= 0"
+
+      - name: total_customers
+        description: "Total number of unique customers who purchased this variant."
+        data_type: integer
+        constraints:
+          - type: check
+            expression: "total_customers >= 0"
+
+      - name: repeat_purchase_rate
+        description: "Proportion of customers who are repeat purchasers for this variant (repeat_customers ÷ total_customers)."
+        data_type: numeric
+        constraints:
+          - type: check
+            expression: "repeat_purchase_rate between 0 and 1"

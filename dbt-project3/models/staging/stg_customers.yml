@@ -1,0 +1,113 @@
+version: 2
+
+models:
+  - name: stg_raw_customers_flat
+    description: >
+      Staging model for raw_customers. Cleans and flattens nested profile fields, 
+      standardizes phone numbers, extracts demographics, address, and marketing preferences.
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: customer_id
+        description: "Unique identifier for the customer"
+        data_type: string
+        constraints:
+          - type: primary_key
+          - type: not_null
+        tests:
+          - not_null
+          - unique
+
+      - name: first_name
+        description: "Customer first name, lowercased and trimmed"
+        data_type: string
+
+      - name: last_name
+        description: "Customer last name, lowercased and trimmed"
+        data_type: string
+
+      - name: valid_phones
+        description: "Array of valid standardized phone numbers for the customer"
+        data_type: array<string>
+
+      - name: cleaned_number
+        description: "Single canonical cleaned phone number"
+        data_type: string
+
+      - name: emails
+        description: "Array of email addresses associated with the customer"
+        data_type: array<string>
+
+      - name: gender
+        description: "Gender from demographics"
+        data_type: string
+
+      - name: age_range
+        description: "Age range from demographics"
+        data_type: string
+
+      - name: timezone
+        description: "Timezone from demographics"
+        data_type: string
+
+      - name: region
+        description: "Region from demographics"
+        data_type: string
+
+      - name: city_tier
+        description: "City tier classification from demographics"
+        data_type: string
+
+      - name: zip
+        description: "Postal/ZIP code from address"
+        data_type: string
+
+      - name: country
+        description: "Country from address"
+        data_type: string
+
+      - name: state
+        description: "State from address"
+        data_type: string
+
+      - name: city
+        description: "City from address"
+        data_type: string
+
+      - name: street
+        description: "Street address"
+        data_type: string
+
+      - name: signup_ts
+        description: "Customer signup timestamp"
+        data_type: timestamp
+        constraints:
+          - type: not_null
+        tests:
+          - not_null
+
+      - name: marketing_channels
+        description: "Marketing channels customer is subscribed to"
+        data_type: array<string>
+
+      - name: unsubscribed_channels
+        description: "Marketing channels customer has unsubscribed from"
+        data_type: array<string>
+
+      - name: marketing_frequency
+        description: "Preferred marketing frequency"
+        data_type: string
+
+      - name: marketing_interests
+        description: "Marketing interests selected by the customer"
+        data_type: array<string>
+
+      - name: preferred_channel
+        description: "Preferred marketing channel"
+        data_type: string
+
+      - name: first_seen_date
+        description: "Date when the customer was first seen in the system"
+        data_type: date

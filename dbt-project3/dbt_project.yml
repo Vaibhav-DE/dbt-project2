@@ -1,0 +1,26 @@
+name: 'dbt_project3'
+version: '1.0.0'
+config-version: 2
+
+profile: 'default'
+
+model-paths: ['models/']
+macro-paths: ['macros/']
+seed-paths: ['data/']
+test-paths: ['tests/']
+
+models:
+  dbt_project3:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    core:
+      +materialized: table
+      +schema: core
+    mart:
+      +materialized: table
+      +schema: mart
+vars:
+  surrogate_key_treat_nulls_as_empty_strings: true

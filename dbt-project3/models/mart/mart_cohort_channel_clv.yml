@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: mart_cohort_channel_clv
+    description: "Dual cohort x acquisition channel customer lifetime value and retention summary for dashboard reporting."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: cohort_month
+        description: "Cohort month formatted as YYYY-MM."
+        data_type: string
+
+      - name: acquisition_channel
+        description: "Canonical acquisition channel from dim_marketing_campaign or customer cohort attribution."
+        data_type: string
+
+      - name: month_diff
+        description: "Number of months since the cohort start (0 = cohort month, 1 = first month after, etc.)."
+        data_type: integer
+
+      - name: cohort_size
+        description: "Total number of customers in this cohort/channel (denominator for retention calculations)."
+        data_type: integer
+
+      - name: active_customers
+        description: "Number of distinct active customers in this cohort/channel for the given month_diff."
+        data_type: integer
+
+      - name: total_revenue
+        description: "Total revenue generated from this cohort/channel for the given month_diff."
+        data_type: float64
+
+      - name: retention_rate
+        description: "Percentage of active customers relative to cohort size (active_customers / cohort_size)."
+        data_type: float64

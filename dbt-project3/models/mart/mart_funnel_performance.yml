@@ -1,0 +1,116 @@
+version: 2
+
+models:
+  - name: mart_funnel_conversion
+    description: "Aggregated funnel metrics with conversion rates by customer/device/marketing dimensions."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: funnel_sk
+        description: "Surrogate key for the funnel grain (customer_type × device_type × browser × customer_segment × utm_source × utm_medium × referrer)."
+        data_type: string
+        constraints:
+          - type: primary_key
+
+      - name: customer_type
+        description: "Type of customer (e.g., new, returning)."
+        data_type: string
+        constraints:
+          - type: not_null
+
+      - name: page_viewers
+        description: "Number of users who viewed at least one page."
+        data_type: integer
+        constraints:
+          - type: not_null
+          - type: check
+            expression: "page_viewers >= 0"
+
+      - name: product_viewers
+        description: "Number of users who viewed at least one product."
+        data_type: integer
+        constraints:
+          - type: check
+            expression: "product_viewers >= 0"
+
+      - name: add_to_cart_users
+        description: "Number of users who added a product to their cart."
+        data_type: integer
+        constraints:
+          - type: check
+            expression: "add_to_cart_users >= 0"
+
+      - name: checkout_starters
+        description: "Number of users who started checkout."
+        data_type: integer
+        constraints:
+          - type: check
+            expression: "checkout_starters >= 0"
+
+      - name: purchasers
+        description: "Number of users who completed a purchase."
+        data_type: integer
+        constraints:
+          - type: check
+            expression: "purchasers >= 0"
+
+      - name: product_view_rate
+        description: "Conversion rate from page view to product view."
+        data_type: numeric
+        constraints:
+          - type: check
+            expression: "product_view_rate between 0 and 1"
+
+      - name: add_to_cart_rate
+        description: "Conversion rate from product view to add-to-cart."
+        data_type: numeric
+        constraints:
+          - type: check
+            expression: "add_to_cart_rate between 0 and 1"
+
+      - name: checkout_rate
+        description: "Conversion rate from add-to-cart to checkout."
+        data_type: numeric
+        constraints:
+          - type: check
+            expression: "checkout_rate between 0 and 1"
+
+      - name: purchase_rate
+        description: "Conversion rate from checkout to purchase."
+        data_type: numeric
+        constraints:
+          - type: check
+            expression: "purchase_rate between 0 and 1"
+
+      - name: overall_conversion_rate
+        description: "Conversion rate from page view to purchase."
+        data_type: numeric
+        constraints:
+          - type: check
+            expression: "overall_conversion_rate between 0 and 1"
+
+      - name: device_type
+        description: "Device type used in the session (e.g., mobile, desktop, tablet)."
+        data_type: string
+
+      - name: browser
+        description: "Browser used during the session."
+        data_type: string
+
+      - name: customer_segment
+        description: "Segment of the customer (e.g., premium, regular, trial)."
+        data_type: string
+
+      - name: utm_source
+        description: "UTM source of the session (e.g., google, facebook)."
+        data_type: string
+
+      - name: utm_medium
+        description: "UTM medium of the session (e.g., cpc, email, referral)."
+        data_type: string
+
+      - name: referrer
+        description: "Referrer domain or source of the traffic."
+        data_type: string

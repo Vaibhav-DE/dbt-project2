@@ -1,0 +1,110 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: "Dimension table for customers with enriched profile, contact details, and marketing preferences."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: customer_id
+        description: "Unique identifier for the customer"
+        data_type: string
+        constraints:
+          - type: not_null
+          - type: primary_key
+
+      - name: first_name
+        description: "Customer's first name"
+        data_type: string
+        constraints:
+          - type: not_null
+
+      - name: last_name
+        description: "Customer's last name"
+        data_type: string
+
+      - name: valid_phones
+        description: "Array of validated phone numbers"
+        data_type: array<string>
+
+      - name: cleaned_number
+        description: "Standardized single phone number"
+        data_type: string
+
+      - name: emails
+        description: "Array of customer email addresses"
+        data_type: array<string>
+
+      - name: gender
+        description: "Gender of the customer"
+        data_type: string
+
+
+      - name: age_range
+        description: "Age group bucket for customer (e.g., 18-24, 25-34)"
+        data_type: string
+
+      - name: timezone
+        description: "Customer timezone"
+        data_type: string
+
+      - name: region
+        description: "Region of the customer"
+        data_type: string
+
+      - name: city_tier
+        description: "Customer's city classification (e.g., Tier-1, Tier-2)"
+        data_type: string
+
+      - name: zip
+        description: "Postal code"
+        data_type: string
+
+      - name: country
+        description: "Country of the customer"
+        data_type: string
+
+      - name: state
+        description: "State of the customer"
+        data_type: string
+
+      - name: city
+        description: "City of the customer"
+        data_type: string
+
+      - name: street
+        description: "Street address"
+        data_type: string
+
+      - name: signup_ts
+        description: "Customer signup timestamp"
+        data_type: timestamp
+        constraints:
+          - type: not_null
+
+
+      - name: marketing_channels
+        description: "Channels through which the customer receives marketing"
+        data_type: array<string>
+
+      - name: unsubscribed_channels
+        description: "Marketing channels unsubscribed by customer"
+        data_type: array<string>
+
+      - name: marketing_frequency
+        description: "Preferred marketing frequency (daily, weekly, monthly)"
+        data_type: string
+
+      - name: marketing_interests
+        description: "Array of marketing interest categories"
+        data_type: array<string>
+
+      - name: preferred_channel
+        description: "Preferred channel of communication"
+        data_type: string
+
+      - name: first_seen_date
+        description: "Date when customer was first seen"
+        data_type: date

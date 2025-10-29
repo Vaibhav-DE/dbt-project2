@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw source tables for Saras Mini-Commerce."
+    database: solutionsdw  
+    schema: Saras_mini_commerce_source 
+    tables:
+      - name: raw_customer
+        description: "Raw customers data."
+      - name: raw_orders
+        description: "Raw orders data."
+      - name: raw_products
+        description: "Raw products data."
+      - name: raw_inventory_snapshots
+        description: "Raw inventory snapshots data."
+      - name: raw_marketing_spend
+        description: "Raw marketing spend data."
+      - name: raw_sessions
+        description: "Raw sessions data."

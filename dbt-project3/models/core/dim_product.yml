@@ -1,0 +1,159 @@
+version: 2
+
+models:
+  - name: dim_product
+    description: "Dimension table containing product and variant details, pricing, category hierarchy, and attributes."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: product_id
+        description: "Unique identifier for the product"
+        data_type: string
+        constraints:
+          - type: primary_key
+          - type: not_null
+
+      - name: name
+        description: "Name of the product"
+        data_type: string
+        constraints:
+          - type: not_null
+
+
+      - name: description
+        description: "Product description"
+        data_type: string
+
+      - name: is_active
+        description: "Flag indicating if product is active"
+        data_type: boolean
+
+
+      - name: product_retail_price
+        description: "Retail price of the product"
+        data_type: numeric
+       
+
+      - name: product_cost_price
+        description: "Cost price of the product"
+        data_type: numeric
+        
+
+      - name: updated_at
+        description: "Timestamp when the product was last updated"
+        data_type: timestamp
+
+      - name: created_at
+        description: "Timestamp when the product was created"
+        data_type: timestamp
+        constraints:
+          - type: not_null
+        
+
+      - name: category_hierarchy
+        description: "Full array of category hierarchy (main → sub → sub-sub)"
+        data_type: array<string>
+
+      - name: main_category
+        description: "Top-level product category"
+        data_type: string
+
+      - name: sub_category
+        description: "Second-level product category"
+        data_type: string
+
+      - name: sub_sub_category
+        description: "Third-level product category"
+        data_type: string
+
+      - name: brand
+        description: "Brand of the product"
+        data_type: string
+
+      - name: material
+        description: "Primary material of the product"
+        data_type: string
+
+      - name: season
+        description: "Seasonality of the product (e.g., Summer, Winter)"
+        data_type: string
+
+      - name: eco_friendly
+        description: "Whether product is eco-friendly"
+        data_type: boolean
+      
+
+      - name: certifications
+        description: "Certifications associated with the product"
+        data_type: array<string>
+
+      - name: style_pattern
+        description: "Product style pattern (e.g., solid, striped)"
+        data_type: string
+
+      - name: style_fit
+        description: "Product fit (e.g., slim, regular)"
+        data_type: string
+
+      - name: style_occasions
+        description: "Occasions suitable for product (e.g., casual, formal)"
+        data_type: array<string>
+
+      - name: variant_id
+        description: "Unique identifier for the product variant"
+        data_type: string
+
+      - name: sku
+        description: "Stock Keeping Unit identifier"
+        data_type: string
+    
+
+      - name: color
+        description: "Color of the product variant"
+        data_type: string
+
+      - name: size
+        description: "Size of the product variant"
+        data_type: string
+
+      - name: variant_retail_price
+        description: "Retail price of the variant"
+        data_type: numeric
+        
+
+      - name: variant_cost_price
+        description: "Cost price of the variant"
+        data_type: numeric
+        
+
+      - name: images
+        description: "Array of product/variant images"
+        data_type: array<string>
+
+      - name: weight
+        description: "Weight of the product (in standard unit)"
+        data_type: numeric
+
+      - name: width
+        description: "Width of the product"
+        data_type: numeric
+
+      - name: height
+        description: "Height of the product"
+        data_type: numeric
+
+      - name: length
+        description: "Length of the product"
+        data_type: numeric
+
+      - name: initial_stock
+        description: "Initial stock available at launch"
+        data_type: integer
+        
+
+      - name: restock_threshold
+        description: "Threshold stock level to trigger restocking"
+        data_type: integer
+        

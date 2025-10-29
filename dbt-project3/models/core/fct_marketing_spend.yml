@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: fct_marketing_spend
+    description: "Fact table for marketing spend with surrogate key, spend metrics, and campaign targeting."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: spend_id
+        description: "Unique identifier from raw marketing spend source"
+        data_type: bigint
+        constraints:
+          - type: not_null
+
+      - name: marketing_key
+        description: "Surrogate key generated from spend_id, campaign, and targeting attributes"
+        data_type: string
+        constraints:
+          - type: primary_key
+          - type: not_null
+        tests:
+          - relationships:
+              to: ref('dim_marketing_campaign')
+              field: marketing_key
+
+      - name: spend_amount
+        description: "Total spend amount for the campaign"
+        data_type: numeric
+
+
+      - name: clicks
+        description: "Number of clicks generated from campaign"
+        data_type: integer
+        
+
+      - name: impressions
+        description: "Number of impressions generated from campaign"
+        data_type: integer
+        
+
+      - name: spend_date
+        description: "Date of marketing spend"
+        data_type: date
+        constraints:
+          - type: not_null

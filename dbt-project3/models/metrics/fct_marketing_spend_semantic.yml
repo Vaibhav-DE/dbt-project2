@@ -1,0 +1,77 @@
+version: 2
+
+semantic_models:
+  - name: fct_marketing_spend
+    description: "Semantic model for marketing spend and performance."
+    model: ref('fct_marketing_spend')
+
+    defaults:
+      agg_time_dimension: spend_date
+
+    entities:
+      - name: marketing
+        type: primary
+        expr: marketing_key
+
+    dimensions:
+      - name: spend_date
+        type: time
+        type_params:
+          time_granularity: day
+        expr: spend_date
+
+    measures:
+      - name: spend
+        agg: sum
+        expr: spend_amount
+      - name: clicks
+        agg: sum
+        expr: clicks
+      - name: impressions
+        agg: sum
+        expr: impressions
+
+metrics:
+  - name: spend
+    label: "Spend"
+    type: simple
+    type_params:
+      measure: spend
+
+  - name: clicks
+    label: "Clicks"
+    type: simple
+    type_params:
+      measure: clicks
+
+  - name: impressions
+    label: "Impressions"
+    type: simple
+    type_params:
+      measure: impressions
+
+  - name: ctr
+    label: "CTR"
+    description: "Click-through rate = clicks ÷ impressions."
+    type: ratio
+    type_params:
+      numerator: clicks
+      denominator: impressions
+
+  - name: cpc
+    label: "CPC"
+    description: "Cost per click = spend ÷ clicks."
+    type: ratio
+    type_params:
+      numerator: spend
+      denominator: clicks
+
+  - name: cpm
+    label: "CPM"
+    description: "Approximate CPM using spend ÷ impressions (multiply by 1000 in client if needed)."
+    type: ratio
+    type_params:
+      numerator: spend
+      denominator: impressions
+
+
